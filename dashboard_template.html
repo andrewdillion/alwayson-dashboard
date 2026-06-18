@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlwaysON Technologies — Operations Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #0d1117; --surface: #161b22; --surface2: #21262d;
+  --border: #30363d; --text: #e6edf3; --muted: #8b949e;
+  --accent: #f97316; --blue: #3b82f6; --green: #22c55e;
+  --yellow: #f59e0b; --red: #ef4444; --purple: #a855f7; --cyan: #06b6d4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; min-height: 100vh; }
+
+/* ── HEADER ── */
+.header { background: var(--surface); border-bottom: 2px solid var(--accent); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 100; }
+.header-left { display: flex; align-items: center; gap: 12px; }
+.logo { width: 38px; height: 38px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px; color: white; flex-shrink: 0; }
+.header h1 { font-size: 17px; font-weight: 700; }
+.header .sub { font-size: 11px; color: var(--muted); }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.updated { font-size: 11px; color: var(--muted); }
+.btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: background .15s; }
+.btn:hover { background: var(--border); }
+.hire-banner { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.4); border-radius: 6px; padding: 5px 12px; font-size: 12px; color: var(--red); font-weight: 600; display: none; }
+
+/* ── LAYOUT ── */
+.main { max-width: 1440px; margin: 0 auto; padding: 20px; }
+.section-title { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
+
+/* ── KPI ROW ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; position: relative; overflow: hidden; }
+.kpi::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.kpi.k-blue::before   { background: var(--blue); }
+.kpi.k-green::before  { background: var(--green); }
+.kpi.k-orange::before { background: var(--accent); }
+.kpi.k-yellow::before { background: var(--yellow); }
+.kpi.k-cyan::before   { background: var(--cyan); }
+.kpi.k-red::before    { background: var(--red); }
+.kpi.k-purple::before { background: var(--purple); }
+.kpi.k-gray::before   { background: var(--muted); }
+.kpi .label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+.kpi .num { font-size: 26px; font-weight: 700; line-height: 1; }
+.kpi .sub-num { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* ── TWO-COL ROW ── */
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+@media (max-width: 900px) { .row2 { grid-template-columns: 1fr; } }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+@media (max-width: 1100px) { .row3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px)  { .row3 { grid-template-columns: 1fr; } }
+
+/* ── CARDS ── */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.card-head { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.card-head h3 { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+.card-head .badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 1px 8px; font-size: 11px; color: var(--muted); }
+.card-body { padding: 14px 16px; }
+
+/* ── CAPACITY BARS ── */
+.cap-tech { margin-bottom: 16px; }
+.cap-tech:last-child { margin-bottom: 0; }
+.cap-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+.cap-name { font-size: 13px; font-weight: 500; }
+.cap-meta { font-size: 11px; color: var(--muted); }
+.cap-bar-wrap { background: var(--surface2); border-radius: 4px; height: 8px; overflow: hidden; }
+.cap-bar { height: 100%; border-radius: 4px; transition: width .6s ease; }
+.cap-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.cap-weeks { font-size: 11px; color: var(--muted); }
+.hire-tag { font-size: 10px; font-weight: 700; background: rgba(239,68,68,.15); color: var(--red); border: 1px solid rgba(239,68,68,.3); border-radius: 4px; padding: 1px 6px; }
+.ok-tag { font-size: 10px; font-weight: 600; background: rgba(34,197,94,.1); color: var(--green); border-radius: 4px; padding: 1px 6px; }
+
+/* ── FORECAST SCENARIOS ── */
+.forecast-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.fc-card { border-radius: 8px; padding: 12px 14px; border: 1px solid var(--border); }
+.fc-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.fc-val { font-size: 22px; font-weight: 700; }
+.fc-hrs { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.fc-best   { background: rgba(34,197,94,.08);  border-color: rgba(34,197,94,.25); }
+.fc-likely { background: rgba(245,158,11,.08); border-color: rgba(245,158,11,.25); }
+.fc-worst  { background: rgba(239,68,68,.08);  border-color: rgba(239,68,68,.25); }
+.stage-breakdown { display: flex; flex-direction: column; gap: 7px; }
+.stage-row { display: flex; align-items: center; gap: 8px; }
+.stage-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.stage-name { font-size: 12px; width: 100px; flex-shrink: 0; }
+.stage-bar-wrap { flex: 1; background: var(--surface2); border-radius: 3px; height: 6px; }
+.stage-bar { height: 100%; border-radius: 3px; }
+.stage-val { font-size: 11px; color: var(--muted); width: 70px; text-align: right; flex-shrink: 0; }
+
+/* ── KANBAN ── */
+.kanban { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+@media (max-width: 1100px) { .kanban { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px)  { .kanban { grid-template-columns: 1fr; } }
+.kanban-col { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.kanban-col-head { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.kanban-col-head .col-title { font-size: 12px; font-weight: 700; }
+.kanban-col-head .col-count { background: var(--surface2); border-radius: 10px; padding: 1px 7px; font-size: 11px; color: var(--muted); }
+.kanban-col-body { padding: 8px; max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.kanban-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 7px; padding: 9px 11px; cursor: default; transition: border-color .15s; }
+.kanban-card:hover { border-color: var(--accent); }
+.kc-job { font-size: 10px; font-weight: 700; color: var(--accent); font-family: 'Courier New', monospace; }
+.kc-name { font-size: 12px; font-weight: 500; margin-top: 2px; line-height: 1.3; }
+.kc-meta { display: flex; align-items: center; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+.kc-tag { font-size: 10px; border-radius: 4px; padding: 1px 6px; font-weight: 500; }
+.kc-hours { background: rgba(6,182,212,.12); color: var(--cyan); }
+.kc-value { background: rgba(34,197,94,.1); color: var(--green); }
+.kc-tech { background: rgba(139,92,246,.1); color: #c4b5fd; }
+.kc-unassigned { background: rgba(239,68,68,.12); color: var(--red); }
+.kc-prob { font-size: 10px; color: var(--muted); margin-left: auto; }
+
+/* ── JOBS TABLE ── */
+.table-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.filter-input { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 5px 10px; border-radius: 6px; font-size: 12px; width: 180px; outline: none; }
+.filter-input:focus { border-color: var(--accent); }
+.filter-select { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 5px 10px; border-radius: 6px; font-size: 12px; outline: none; cursor: pointer; }
+.tbl-wrap { overflow-x: auto; max-height: 420px; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+thead th { background: var(--surface2); padding: 9px 12px; text-align: left; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; position: sticky; top: 0; z-index: 2; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; white-space: nowrap; }
+thead th:hover { color: var(--text); }
+tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; }
+tbody tr:hover { background: var(--surface2); }
+tbody td { padding: 8px 12px; vertical-align: middle; }
+.td-job { font-family: 'Courier New', monospace; font-weight: 700; color: var(--accent); font-size: 11px; }
+.td-status { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+.td-priority { font-size: 11px; font-weight: 600; }
+.td-hours { color: var(--cyan); }
+.td-value { color: var(--green); }
+.td-tech { color: var(--muted); font-size: 11px; }
+.td-unassigned { color: var(--red); font-size: 11px; font-weight: 600; }
+.empty-row td { text-align: center; color: var(--muted); padding: 24px; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── LOADING ── */
+.loading { display: flex; align-items: center; justify-content: center; height: 200px; color: var(--muted); font-size: 13px; gap: 10px; }
+.spinner { width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-msg { background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.3); border-radius: 8px; padding: 12px 16px; color: var(--red); font-size: 12px; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="logo">A</div>
+    <div>
+      <h1>AlwaysON Technologies</h1>
+      <div class="sub">Operations Dashboard</div>
+    </div>
+    <div class="hire-banner" id="hireBanner">⚠️ Hire Recommended</div>
+  </div>
+  <div class="header-right">
+    <div class="updated" id="updatedAt">—</div>
+    <button class="btn" onclick="loadAll()">↻ Refresh</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- KPI ROW -->
+  <div class="section-title">Overview</div>
+  <div class="kpi-grid" id="kpiGrid">
+    <div class="loading"><div class="spinner"></div> Loading…</div>
+  </div>
+
+  <!-- CAPACITY + FORECAST -->
+  <div class="row2">
+    <!-- Capacity -->
+    <div class="card">
+      <div class="card-head">
+        <h3>Capacity &amp; Backlog</h3>
+        <span class="badge" id="capBadge">—</span>
+      </div>
+      <div class="card-body" id="capBody">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- Forecast -->
+    <div class="card">
+      <div class="card-head">
+        <h3>Pipeline Forecast</h3>
+        <span class="badge" id="fcBadge">—</span>
+      </div>
+      <div class="card-body" id="fcBody">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KANBAN -->
+  <div class="section-title">Pipeline — <span id="kanbanCount">—</span> active opportunities</div>
+  <div class="kanban" id="kanban">
+    <div class="loading" style="grid-column:1/-1"><div class="spinner"></div> Loading…</div>
+  </div>
+
+  <!-- JOBS TABLE -->
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-head">
+      <h3>All Active Jobs</h3>
+      <span class="badge" id="tblBadge">—</span>
+    </div>
+    <div class="table-filters">
+      <input class="filter-input" id="searchInput" type="text" placeholder="Search jobs, projects, clients…" oninput="filterTable()">
+      <select class="filter-select" id="statusFilter" onchange="filterTable()">
+        <option value="">All Statuses</option>
+        <option>Active</option><option>Approved</option>
+        <option>Pending</option><option>On Hold</option>
+      </select>
+      <select class="filter-select" id="techFilter" onchange="filterTable()">
+        <option value="">All Technicians</option>
+      </select>
+      <select class="filter-select" id="typeFilter" onchange="filterTable()">
+        <option value="">Int + Ext</option>
+        <option value="Internal">Internal</option>
+        <option value="External">External</option>
+      </select>
+    </div>
+    <div class="tbl-wrap">
+      <table id="jobsTable">
+        <thead>
+          <tr>
+            <th onclick="sortTable('job_num')">Job # ↕</th>
+            <th onclick="sortTable('project_name')">Project ↕</th>
+            <th onclick="sortTable('client')">Client ↕</th>
+            <th onclick="sortTable('status')">Status ↕</th>
+            <th onclick="sortTable('priority')">Priority ↕</th>
+            <th onclick="sortTable('assigned_to')">Assigned To ↕</th>
+            <th onclick="sortTable('projected_hours')">Hours ↕</th>
+            <th onclick="sortTable('labor_cost')">Labor $ ↕</th>
+            <th onclick="sortTable('start_date')">Start ↕</th>
+            <th onclick="sortTable('target_complete')">Target ↕</th>
+          </tr>
+        </thead>
+        <tbody id="jobsTbody">
+          <tr><td colspan="10" class="empty-row td-job">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────────
+let allJobs = [], capData = {}, oppsData = {};
+let sortCol = 'job_num', sortAsc = true;
+
+const ACTIVE = new Set(['Active','Approved','Pending','On Hold']);
+const STATUS_COLORS = {
+  Active:   '#22c55e', Approved: '#f97316',
+  Pending:  '#f59e0b', 'On Hold': '#8b949e',
+  Completed:'#3b82f6', Denied:   '#ef4444',
+};
+const STAGE_COLORS = {
+  Proposal:    '#f59e0b', Committed:    '#f97316',
+  'In Progress':'#22c55e', 'On Hold':   '#8b949e',
+};
+const PRIORITY_COLORS = { High:'#ef4444', Medium:'#f59e0b', Low:'#8b949e' };
+
+// ── Load ───────────────────────────────────────────────────────────────────
+async function fetchJSON(path) {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error(`${path}: ${r.status}`);
+  return r.json();
+}
+
+async function loadAll() {
+  try {
+    [capData, oppsData] = await Promise.all([
+      fetchJSON('./capacity_data.json'),
+      fetchJSON('./opps_data.json'),
+    ]);
+    allJobs = (await fetchJSON('./projects_data.json'))
+                .filter(j => ACTIVE.has(j.status));
+
+    renderKPIs();
+    renderCapacity();
+    renderForecast();
+    renderKanban();
+    populateTechFilter();
+    filterTable();
+    document.getElementById('updatedAt').textContent =
+      'Updated ' + new Date(capData.generated_at).toLocaleString();
+  } catch(e) {
+    document.getElementById('kpiGrid').innerHTML =
+      `<div class="error-msg">⚠️ Could not load data files. Open this dashboard from the Dashboards folder next to the Tracker folder.<br><small class="error-msg">${e.message}</small></div>`;
+  }
+}
+
+// ── KPIs ───────────────────────────────────────────────────────────────────
+function renderKPIs() {
+  const s   = capData.summary || {};
+  const fc  = oppsData.forecast || {};
+  const iw  = oppsData.if_won_impact || {};
+  const jobs = allJobs;
+
+  const active   = jobs.filter(j=>j.status==='Active').length;
+  const approved = jobs.filter(j=>j.status==='Approved').length;
+  const pending  = jobs.filter(j=>j.status==='Pending').length;
+  const hires    = (s.hire_flags||[]).length;
+
+  const kpis = [
+    { cls:'k-blue',   label:'Active Jobs',       num: active,                       sub: `${approved} approved · ${pending} pending` },
+    { cls:'k-cyan',   label:'Pipeline Value',     num: '$'+fmt(fc.likely?.value||0), sub: `$${fmt(fc.best?.value||0)} best case` },
+    { cls:'k-orange', label:'Backlog Hours',       num: fmt(s.total_backlog_hours||0),sub: `${s.weeks_to_clear||0} weeks to clear` },
+    { cls:'k-yellow', label:'Weekly Capacity',    num: (s.total_weekly_capacity||0)+'h',sub: `${s.known_techs||0} techs on roster` },
+    { cls:'k-purple', label:'If Won — Added Hrs', num: fmt(iw.additional_hours_if_won||0), sub: `+${iw.additional_weeks_if_won||0} weeks backlog` },
+    { cls: hires>0?'k-red':'k-green', label:'Hire Flags', num: hires, sub: hires>0 ? (s.hire_flags||[]).join(', ') : 'All capacity OK' },
+    { cls:'k-gray',   label:'Unassigned Jobs',    num: s.unassigned_job_count||0,    sub: 'Need assignment' },
+    { cls:'k-green',  label:'Pipeline Jobs',      num: oppsData.pipeline_count||0,   sub: `${oppsData.forecast?.by_stage?.['In Progress']?.count||0} in progress` },
+  ];
+
+  if (hires > 0) document.getElementById('hireBanner').style.display = 'block';
+
+  document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+    <div class="kpi ${k.cls}">
+      <div class="label">${k.label}</div>
+      <div class="num">${k.num}</div>
+      <div class="sub-num">${k.sub}</div>
+    </div>`).join('');
+}
+
+// ── Capacity ───────────────────────────────────────────────────────────────
+function renderCapacity() {
+  const techs = capData.techs || {};
+  const maxWks = Math.max(...Object.values(techs).map(t=>t.weeks_of_backlog), 1);
+
+  const order = ['Stefan Linden','Robert Platt','Andrew Dillion','Unassigned'];
+  const sorted = [...order.filter(t=>techs[t]), ...Object.keys(techs).filter(t=>!order.includes(t))];
+
+  let html = '';
+  for (const name of sorted) {
+    const t = techs[name];
+    if (!t) continue;
+    const pct = Math.min(t.weeks_of_backlog / Math.max(maxWks, 1) * 100, 100);
+    const color = t.hire_recommended ? '#ef4444' : t.weeks_of_backlog > 8 ? '#f59e0b' : '#22c55e';
+    const tag = t.hire_recommended
+      ? `<span class="hire-tag">🔴 HIRE</span>`
+      : `<span class="ok-tag">OK</span>`;
+    html += `
+      <div class="cap-tech">
+        <div class="cap-row">
+          <span class="cap-name">${name}</span>
+          <span class="cap-meta">${t.active_jobs} jobs · ${t.backlog_hours}h</span>
+        </div>
+        <div class="cap-bar-wrap">
+          <div class="cap-bar" style="width:${pct}%;background:${color}"></div>
+        </div>
+        <div class="cap-footer">
+          <span class="cap-weeks">${t.weeks_of_backlog} weeks backlog</span>
+          ${tag}
+        </div>
+      </div>`;
+  }
+  document.getElementById('capBody').innerHTML = html || '<div style="color:var(--muted)">No data</div>';
+  document.getElementById('capBadge').textContent =
+    `${capData.summary?.total_backlog_hours||0}h total`;
+}
+
+// ── Forecast ───────────────────────────────────────────────────────────────
+function renderForecast() {
+  const fc = oppsData.forecast || {};
+  const iw = oppsData.if_won_impact || {};
+  const stages = fc.by_stage || {};
+  const maxVal = Math.max(...Object.values(stages).map(s=>s.weighted_value||0), 1);
+
+  const stageOrder = ['Proposal','Committed','In Progress','On Hold'];
+
+  let stageRows = stageOrder.map(s => {
+    const d = stages[s]; if (!d) return '';
+    const pct = Math.min((d.weighted_value||0)/maxVal*100, 100);
+    const col = STAGE_COLORS[s] || '#8b949e';
+    return `
+      <div class="stage-row">
+        <div class="stage-dot":${col}"></div>
+        <div class="stage-name">${s}</div>
+        <div class="stage-bar-wrap"><div class="stage-bar" style="width:${pct}%;background:${col}"></div></div>
+        <div class="stage-val">$${fmt(d.weighted_value||0)}</div>
+      </div>`;
+  }).join('');
+
+  const ifWonLine = iw.combined_weeks
+    ? `<div style="font-size:11px;color:var(--yellow);margin-top:10px">If all Pending+Approved close: combined backlog = ${iw.combined_weeks} weeks</div>`
+    : '';
+
+  document.getElementById('fcBody').innerHTML = `
+    <div class="forecast-grid">
+      <div class="fc-card fc-best">
+        <div class="fc-label" style="color:var(--green)">Best Case</div>
+        <div class="fc-val" style="color:var(--green)">$${fmt(fc.best?.value||0)}</div>
+        <div class="fc-hrs">${fc.best?.count||0} jobs · ${fc.best?.hours||0}h</div>
+      </div>
+      <div class="fc-card fc-likely">
+        <div class="fc-label" style="color:var(--yellow)">Likely</div>
+        <div class="fc-val" style="color:var(--yellow)">$${fmt(fc.likely?.value||0)}</div>
+        <div class="fc-hrs">${fc.likely?.count||0} jobs (weighted)</div>
+      </div>
+      <div class="fc-card fc-worst">
+        <div class="fc-label" style="color:var(--red)">Worst Case</div>
+        <div class="fc-val" style="color:var(--red)">$${fmt(fc.worst?.value||0)}</div>
+        <div class="fc-hrs">${fc.worst?.count||0} active jobs only</div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:8px">Weighted value by stage</div>
+    <div class="stage-breakdown">${stageRows}</div>
+    ${ifWonLine}`;
+
+  document.getElementById('fcBadge').textContent =
+    `$${fmt(fc.likely?.value||0)} likely`;
+}
+
+// ── Kanban ──────────────────────────────────────────────────────────────────
+function renderKanban() {
+  const jobs = oppsData.jobs || [];
+  const stages = ['Proposal','Committed','In Progress','On Hold'];
+  const byStage = {};
+  stages.forEach(s => byStage[s] = []);
+  jobs.forEach(j => { if (byStage[j.pipeline_stage]) byStage[j.pipeline_stage].push(j); });
+
+  document.getElementById('kanbanCount').textContent = jobs.length;
+
+  document.getElementById('kanban').innerHTML = stages.map(stage => {
+    const cards = byStage[stage] || [];
+    const col   = STAGE_COLORS[stage] || '#8b949e';
+    const cardHTML = cards.map(j => {
+      const techTag = j.assigned_to
+        ? `<span class="kc-tag kc-tech">${j.assigned_to.split(' ')[0]}</span>`
+        : `<span class="kc-tag kc-unassigned">⚠ Unassigned</span>`;
+      const hrsTag = j.projected_hours ? `<span class="kc-tag kc-hours">${j.projected_hours}h</span>` : '';
+      const valTag = j.labor_cost ? `<span class="kc-tag kc-value">$${fmt(j.labor_cost)}</span>` : '';
+      const prob   = `<span class="kc-prob">${Math.round((j.probability||0)*100)}%</span>`;
+      return `
+        <div class="kanban-card">
+          <div class="kc-job">${j.job_num||''}</div>
+          <div class="kc-name">${j.project_name||j.client||'—'}</div>
+          <div class="kc-meta">${hrsTag}${valTag}${techTag}${prob}</div>
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="kanban-col">
+        <div class="kanban-col-head" style="border-top:3px solid ${col}">
+          <span class="col-title" style="color:${col}">${stage}</span>
+          <span class="col-count">${cards.length}</span>
+        </div>
+        <div class="kanban-col-body">${cardHTML || '<div style="padding:10px;color:var(--muted);font-size:12px">No jobs</div>'}</div>
+      </div>`;
+  }).join('');
+}
+
+// ── Jobs Table ──────────────────────────────────────────────────────────────
+function populateTechFilter() {
+  const techs = [...new Set(allJobs.map(j=>j.assigned_to).filter(Boolean))].sort();
+  const sel = document.getElementById('techFilter');
+  techs.forEach(t => {
+    const o = document.createElement('option');
+    o.value = o.textContent = t;
+    sel.appendChild(o);
+  });
+}
+
+function filterTable() {
+  const q      = document.getElementById('searchInput').value.toLowerCase();
+  const status = document.getElementById('statusFilter').value;
+  const tech   = document.getElementById('techFilter').value;
+  const type   = document.getElementById('typeFilter').value;
+
+  let rows = allJobs.filter(j => {
+    if (status && j.status !== status) return false;
+    if (tech   && j.assigned_to !== tech) return false;
+    if (type   && j.int_ext !== type) return false;
+    if (q) {
+      const hay = `${j.job_num} ${j.project_name} ${j.client} ${j.assigned_to} ${j.scope}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  rows.sort((a,b) => {
+    let av = a[sortCol]??'', bv = b[sortCol]??'';
+    if (typeof av === 'number') return sortAsc ? av-bv : bv-av;
+    return sortAsc ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
+  });
+
+  document.getElementById('tblBadge').textContent = `${rows.length} jobs`;
+  const tbody = document.getElementById('jobsTbody');
+
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="10" class="empty-row">No jobs match filters</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map(j => {
+    const sc = STATUS_COLORS[j.status]||'#8b949e';
+    const pc = PRIORITY_COLORS[j.priority]||'#8b949e';
+    const assignedCell = j.assigned_to
+      ? `<td class="td-tech">${j.assigned_to}</td>`
+      : `<td class="td-unassigned">⚠ Unassigned</td>`;
+    return `<tr>
+      <td class="td-job">${j.job_num||''}</td>
+      <td>${j.project_name||'—'}</td>
+      <td style="color:var(--muted)">${j.client||'—'}</td>
+      <td><span class="td-status" style="background:${sc}22;color:${sc}">${j.status||''}</span></td>
+      <td><span class="td-priority" style="color:${pc}">${j.priority||'—'}</span></td>
+      ${assignedCell}
+      <td class="td-hours">${j.projected_hours!=null?j.projected_hours+'h':'—'}</td>
+      <td class="td-value">${j.labor_cost?'$'+fmt(j.labor_cost):'—'}</td>
+      <td style="color:var(--muted);font-size:11px">${j.start_date||'—'}</td>
+      <td style="color:var(--muted);font-size:11px">${j.target_complete||'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function sortTable(col) {
+  if (sortCol === col) sortAsc = !sortAsc;
+  else { sortCol = col; sortAsc = true; }
+  filterTable();
+}
+
+function fmt(n) {
+  if (n >= 1000000) return (n/1000000).toFixed(1)+'M';
+  if (n >= 1000)    return (n/1000).toFixed(0)+'K';
+  return Math.round(n).toLocaleString();
+}
+
+// ── Boot ────────────────────────────────────────────────────────────────────
+loadAll();
+</script>
+</body>
+</html>
