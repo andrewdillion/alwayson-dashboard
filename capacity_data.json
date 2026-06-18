@@ -1,0 +1,231 @@
+{
+  "generated_at": "2026-06-18T18:55:22.958041",
+  "current_week": "2026-W24",
+  "config": {
+    "hours_per_week": 40,
+    "overcapacity_flag": 0.85,
+    "hire_trigger_weeks": 3,
+    "default_job_hours": 16
+  },
+  "summary": {
+    "known_techs": 0,
+    "total_weekly_capacity": 0,
+    "total_backlog_hours": 0,
+    "weeks_to_clear": 0,
+    "hire_flags": [],
+    "unassigned_job_count": 33
+  },
+  "techs": {
+    "Unassigned": {
+      "tech": "Unassigned",
+      "active_jobs": 33,
+      "backlog_hours": 0,
+      "weeks_of_backlog": 0,
+      "utilization_pct": 0,
+      "overcapacity_flag": false,
+      "hire_recommended": false,
+      "weekly_schedule": {},
+      "over_capacity_weeks": [],
+      "job_details": [
+        {
+          "job_num": "EXT-001",
+          "name": "Hangar 023 - Door 200B - Card Access Finish",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-003",
+          "name": "Service Call/Introduction",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-005",
+          "name": "Barn Replacement Camera",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-006",
+          "name": "Security - Panic Button Service Call",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-007",
+          "name": "Alarm.com renewal",
+          "hours": 0,
+          "status": "Active"
+        },
+        {
+          "job_num": "EXT-008",
+          "name": "Alarm.com subscription",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-010",
+          "name": "Consultation",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-011",
+          "name": "Plenum Wire Order",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-012",
+          "name": "Pfeiffer House - Security & Surveillance Final",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-015",
+          "name": "Alarm.com security monitoring",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-019",
+          "name": "Alarm.com monitoring for Pfeiffer Houe",
+          "hours": 0,
+          "status": "Active"
+        },
+        {
+          "job_num": "EXT-020",
+          "name": "Annual Alarm.com renewal for Kaizen Center",
+          "hours": 0,
+          "status": "Active"
+        },
+        {
+          "job_num": "EXT-022",
+          "name": "Alarm.com renewal",
+          "hours": 0,
+          "status": "Active"
+        },
+        {
+          "job_num": "EXT-023",
+          "name": "Annual Alarm.com subcription",
+          "hours": 0,
+          "status": "Active"
+        },
+        {
+          "job_num": "EXT-026",
+          "name": "Alarm.com subscriptions",
+          "hours": 0,
+          "status": "Active"
+        },
+        {
+          "job_num": "EXT-033",
+          "name": "Security monitoring",
+          "hours": 0,
+          "status": "Active"
+        },
+        {
+          "job_num": "EXT-058",
+          "name": "Camera/AP Install",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-061",
+          "name": "House and garage network",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-062",
+          "name": "Move TV for Randolph",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-063",
+          "name": "PDK card access license renewal",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-064",
+          "name": "Card access for garage stairwells",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-065",
+          "name": "PDK renewal",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-066",
+          "name": "PDK renewal",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-067",
+          "name": "PDK renewal",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-070",
+          "name": "Bullet resistant transaction window",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-071",
+          "name": "Bullet resistant staff office door",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-072",
+          "name": "Entrance door",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-073",
+          "name": "Entrance door",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-076",
+          "name": "PDK Service Call",
+          "hours": 0,
+          "status": "Pending"
+        },
+        {
+          "job_num": "EXT-080",
+          "name": "Alarm Subscription - Yearly",
+          "hours": 0,
+          "status": "Active"
+        },
+        {
+          "job_num": "EXT-081",
+          "name": "Alarm.com annual subscription",
+          "hours": 0,
+          "status": "Active"
+        },
+        {
+          "job_num": "EXT-082",
+          "name": "Alarm.com subscription",
+          "hours": 0,
+          "status": "Active"
+        },
+        {
+          "job_num": "EXT-083",
+          "name": "PDK and Alarm.com renewal",
+          "hours": 0,
+          "status": "Active"
+        }
+      ]
+    }
+  }
+}

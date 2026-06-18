@@ -1,0 +1,439 @@
+{
+  "generated_at": "2026-06-18T18:55:22.958264",
+  "pipeline_count": 33,
+  "forecast": {
+    "best": {
+      "value": 82277.88,
+      "hours": 0,
+      "count": 33
+    },
+    "likely": {
+      "value": 38727.552,
+      "hours": 0,
+      "count": 33
+    },
+    "worst": {
+      "value": 0,
+      "hours": 0,
+      "count": 0
+    },
+    "by_stage": {
+      "Proposal": {
+        "count": 22,
+        "value": 72583.88,
+        "hours": 0,
+        "weighted_value": 29033.552000000003,
+        "weighted_hours": 0
+      },
+      "In Progress": {
+        "count": 11,
+        "value": 9694.0,
+        "hours": 0,
+        "weighted_value": 9694.0,
+        "weighted_hours": 0
+      }
+    }
+  },
+  "if_won_impact": {
+    "value": 82277.88,
+    "hours": 0
+  },
+  "jobs": [
+    {
+      "job_num": "EXT-001",
+      "name": "Hangar 023 - Door 200B - Card Access Finish",
+      "client": "Fort Wayne Airport",
+      "stage": "Proposal",
+      "value": 0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": null,
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-003",
+      "name": "Service Call/Introduction",
+      "client": "Tammy Jones",
+      "stage": "Proposal",
+      "value": 0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2026-06-23",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-005",
+      "name": "Barn Replacement Camera",
+      "client": "Chuck Surack",
+      "stage": "Proposal",
+      "value": 6932.94,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2026-05-28",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-006",
+      "name": "Security - Panic Button Service Call",
+      "client": "The Clyde Theatre",
+      "stage": "Proposal",
+      "value": 0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": null,
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-007",
+      "name": "Alarm.com renewal",
+      "client": "Chuck Surack",
+      "stage": "In Progress",
+      "value": 700.0,
+      "hours": 0,
+      "prob": 100,
+      "start_date": "2025-06-02",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-008",
+      "name": "Alarm.com subscription",
+      "client": "Jason Johnson",
+      "stage": "Proposal",
+      "value": 350.0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2025-06-16",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-010",
+      "name": "Consultation",
+      "client": "Jason Johnson",
+      "stage": "Proposal",
+      "value": 0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2026-06-19",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-011",
+      "name": "Plenum Wire Order",
+      "client": "BSO Enterprises LLC.",
+      "stage": "Proposal",
+      "value": 3675.73,
+      "hours": 0,
+      "prob": 40,
+      "start_date": null,
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-012",
+      "name": "Pfeiffer House - Security & Surveillance Final",
+      "client": "Surack Enterprises",
+      "stage": "Proposal",
+      "value": 10657.45,
+      "hours": 0,
+      "prob": 40,
+      "start_date": null,
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-015",
+      "name": "Alarm.com security monitoring",
+      "client": "John Sanders",
+      "stage": "Proposal",
+      "value": 350.0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2025-12-12",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-019",
+      "name": "Alarm.com monitoring for Pfeiffer Houe",
+      "client": "Surack Enterprises",
+      "stage": "In Progress",
+      "value": 350.0,
+      "hours": 0,
+      "prob": 100,
+      "start_date": "2025-05-21",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-020",
+      "name": "Annual Alarm.com renewal for Kaizen Center",
+      "client": "Surack Enterprises",
+      "stage": "In Progress",
+      "value": 350.0,
+      "hours": 0,
+      "prob": 100,
+      "start_date": "2025-05-01",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-022",
+      "name": "Alarm.com renewal",
+      "client": "Sweet Helicopters Freedom Hangar",
+      "stage": "In Progress",
+      "value": 350.0,
+      "hours": 0,
+      "prob": 100,
+      "start_date": "2025-04-01",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-023",
+      "name": "Annual Alarm.com subcription",
+      "client": "Amore",
+      "stage": "In Progress",
+      "value": 350.0,
+      "hours": 0,
+      "prob": 100,
+      "start_date": "2025-03-17",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-026",
+      "name": "Alarm.com subscriptions",
+      "client": "Longe Optical",
+      "stage": "In Progress",
+      "value": 2100.0,
+      "hours": 0,
+      "prob": 100,
+      "start_date": "2025-03-10",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-033",
+      "name": "Security monitoring",
+      "client": "Crescendo Coffee and Cafe",
+      "stage": "In Progress",
+      "value": 350.0,
+      "hours": 0,
+      "prob": 100,
+      "start_date": "2025-02-03",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-058",
+      "name": "Camera/AP Install",
+      "client": "Model Group",
+      "stage": "Proposal",
+      "value": 0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2026-05-22",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-061",
+      "name": "House and garage network",
+      "client": "John Sanders",
+      "stage": "Proposal",
+      "value": 783.57,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2026-01-06",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-062",
+      "name": "Move TV for Randolph",
+      "client": "Todd Randolph",
+      "stage": "Proposal",
+      "value": 0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2025-12-12",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-063",
+      "name": "PDK card access license renewal",
+      "client": "Sweet Aviation",
+      "stage": "Proposal",
+      "value": 1728.0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2025-10-22",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-064",
+      "name": "Card access for garage stairwells",
+      "client": "The Pearl",
+      "stage": "Proposal",
+      "value": 2394.29,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2025-05-15",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-065",
+      "name": "PDK renewal",
+      "client": "Sweet Helicopters Freedom Hangar",
+      "stage": "Proposal",
+      "value": 288.0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2025-06-24",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-066",
+      "name": "PDK renewal",
+      "client": "Quimby Hall",
+      "stage": "Proposal",
+      "value": 288.0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2025-11-07",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-067",
+      "name": "PDK renewal",
+      "client": "The Pearl",
+      "stage": "Proposal",
+      "value": 5184.0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2025-09-01",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-070",
+      "name": "Bullet resistant transaction window",
+      "client": "Adams County Superior Court",
+      "stage": "Proposal",
+      "value": 8650.0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": null,
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-071",
+      "name": "Bullet resistant staff office door",
+      "client": "Adams County Superior Court",
+      "stage": "Proposal",
+      "value": 12369.94,
+      "hours": 0,
+      "prob": 40,
+      "start_date": null,
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-072",
+      "name": "Entrance door",
+      "client": "Adams County Superior Court",
+      "stage": "Proposal",
+      "value": 9345.98,
+      "hours": 0,
+      "prob": 40,
+      "start_date": null,
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-073",
+      "name": "Entrance door",
+      "client": "Adams County Superior Court",
+      "stage": "Proposal",
+      "value": 9345.98,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2026-05-20",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-076",
+      "name": "PDK Service Call",
+      "client": "Pearl Arts",
+      "stage": "Proposal",
+      "value": 240.0,
+      "hours": 0,
+      "prob": 40,
+      "start_date": "2026-05-12",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-080",
+      "name": "Alarm Subscription - Yearly",
+      "client": "Sweetcars",
+      "stage": "In Progress",
+      "value": 350.0,
+      "hours": 0,
+      "prob": 100,
+      "start_date": "2025-02-03",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-081",
+      "name": "Alarm.com annual subscription",
+      "client": "The Clyde Theatre",
+      "stage": "In Progress",
+      "value": 350.0,
+      "hours": 0,
+      "prob": 100,
+      "start_date": "2025-12-30",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-082",
+      "name": "Alarm.com subscription",
+      "client": "Sweet Aviation",
+      "stage": "In Progress",
+      "value": 350.0,
+      "hours": 0,
+      "prob": 100,
+      "start_date": "2025-10-27",
+      "target_complete": null,
+      "assigned_to": null
+    },
+    {
+      "job_num": "EXT-083",
+      "name": "PDK and Alarm.com renewal",
+      "client": "Pearl Arts",
+      "stage": "In Progress",
+      "value": 4094.0,
+      "hours": 0,
+      "prob": 100,
+      "start_date": "2025-08-01",
+      "target_complete": null,
+      "assigned_to": null
+    }
+  ]
+}
